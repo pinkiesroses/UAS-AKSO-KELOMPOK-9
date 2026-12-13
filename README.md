@@ -49,18 +49,21 @@ Layanan e-learning kampus menjalankan dua job malam: W1 menghabiskan hampir selu
 
 ## Struktur Repositori
 
-> Sesuaikan dengan isi repositori sebenarnya sebelum dikumpulkan.
-
 ```
 .
-├── README.md                  # dokumen ini
-├── [NAMA_NOTEBOOK].ipynb      # notebook utama: konfigurasi, eksperimen, analisis
-├── tugas.py                   # fungsi tugas W1 dan W2 (dipakai process worker spawn)
-├── hipotesis.json             # hipotesis awal yang dikunci
-├── hasil_mentah.csv           # hasil 255 pengukuran
-├── grafik/                    # gambar speedup, CPU per core, context switch
-└── laporan/
-    └── [NAMA_LAPORAN].pdf     # laporan akhir (maks. 15 halaman)
+└── project AKSO
+    ├── Proyek_Arsitektur_Komputer_SO 2.ipynb    notebook utama (konfigurasi, varian, eksperimen, analisis)
+    ├── grafik1_speedup.png                      grafik speedup per varian (W1 dan W2)
+    ├── grafik2_cpu_per_core.png                 grafik CPU per core, W2 dengan 4 worker (V2 vs V3)
+    ├── grafik3_context_switch.png               grafik context switch voluntary dan nonvoluntary
+    ├── hasil_mentah.csv                         seluruh pengukuran mentah (255 baris)
+    ├── hipotesis.json                           hipotesis terkunci beserta waktu dan sidik
+    ├── konfig_kelompok.json                     identitas dan konfigurasi kelompok
+    ├── pemantau_lokal.py                        process pemantau CPU per core dan memori (dibuat notebook, Bagian 6)
+    ├── referensi_cd1d9f86.json                  keluaran V1 sebagai acuan kebenaran
+    ├── server_lokal.py                          server HTTP lokal untuk W1 (dibuat notebook, Bagian 4)
+    └── tugas.py                                 fungsi tugas W1 dan W2 (dibuat notebook, Bagian 3)
+
 ```
 
 ## Persyaratan Instalasi
@@ -79,8 +82,8 @@ pip install aiohttp psutil pandas matplotlib jupyter
 1. Clone repositori dan masuk ke foldernya:
 
    ```bash
-   git clone [ISI: tautan repositori]
-   cd [NAMA_FOLDER_REPOSITORI]
+   git clone [(https://github.com/pinkiesroses/UAS-AKSO-KELOMPOK-9)]
+   cd [/home/naila_syahrina/proyek/]
    ```
 
 2. (Opsional) Buat virtual environment dan pasang pustaka:
@@ -94,10 +97,11 @@ pip install aiohttp psutil pandas matplotlib jupyter
 3. Jalankan Jupyter dari dalam Linux/WSL2:
 
    ```bash
+   cd "Project AKSO"
    jupyter notebook
    ```
 
-4. Buka `[NAMA_NOTEBOOK].ipynb`, pastikan `mode_uji_cepat = False` pada `KONFIG`, lalu jalankan semua sel dari atas ke bawah. Server HTTP lokal dan process pemantau dijalankan otomatis oleh notebook.
+4. Buka `Proyek_Arsitektur_Komputer_SO 2.ipynb`, pastikan `mode_uji_cepat = False` pada `KONFIG`, lalu jalankan semua sel dari atas ke bawah. Server HTTP lokal dan process pemantau dijalankan otomatis oleh notebook.
 5. Hasil mentah ditulis ke `hasil_mentah.csv`, dan grafik serta tabel ringkasan dibuat pada sel analisis.
 
 Catatan: seluruh eksperimen memakai 5 ulangan dan 255 pengukuran, sehingga proses lengkap memerlukan waktu cukup lama. Untuk uji singkat, ubah `mode_uji_cepat = True` (hasilnya tidak dipakai untuk laporan). Jalankan tanpa aplikasi berat lain agar pengukuran tidak terganggu.
