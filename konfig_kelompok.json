@@ -1,0 +1,47 @@
+{
+  "kelompok": 9,
+  "anggota": [
+    "Annisa Kayla Yasmin",
+    "26031554027",
+    "Naila Syahrina",
+    "26031554016",
+    "M. Vicky Ardiansyah",
+    "26031554168"
+  ],
+  "konfig": {
+    "seed": 9055,
+    "n_file": 550,
+    "delay_ms": [
+      100,
+      150
+    ],
+    "ukuran_kb": [
+      50,
+      150
+    ],
+    "n_gambar": 231,
+    "sisi_gambar": 100,
+    "ambang": 101,
+    "worker": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "ulangan": 5,
+    "metode_start": "spawn",
+    "mode_uji_cepat": false
+  },
+  "konfig_id": "cd1d9f86",
+  "spek": {
+    "python": "3.14.4",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "cpu_logis": 20,
+    "cpu_fisik": 10,
+    "ram_gb": 8.2,
+    "gil_aktif": true
+  }
+}

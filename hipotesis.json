@@ -1,0 +1,41 @@
+{
+  "waktu": "2026-12-10T14:52:35",
+  "sidik": "93da688f962b",
+  "hipotesis": {
+    "W1-V2": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.5,
+      "alasan": "Thread yang menunggu server melepas GIL, jadi tunggu bisa bersamaan."
+    },
+    "W1-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.0,
+      "alasan": "Tunggu I/O tumpang tindih di 4 process, tapi ada overhead spawn dan pickle."
+    },
+    "W1-V4": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.9,
+      "alasan": "Event loop memakai non-blocking I/O tanpa context switch antar-thread."
+    },
+    "W2-V2": {
+      "prediksi": "sama",
+      "speedup_4_worker": 0.95,
+      "alasan": "CPU-bound: GIL hanya mengizinkan satu thread menjalankan bytecode sekaligus."
+    },
+    "W2-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 2.5,
+      "alasan": "Tiap process punya GIL sendiri sehingga jalan paralel di core berbeda."
+    },
+    "W2-V4a": {
+      "prediksi": "sama",
+      "speedup_4_worker": 1.0,
+      "alasan": "Satu thread dan tanpa await di fungsi gambar, jadi tetap berurutan."
+    },
+    "W2-V4b": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 2.5,
+      "alasan": "Pekerjaan dilempar ke process pool sehingga paralel, mirip V3."
+    }
+  }
+}
